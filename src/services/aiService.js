@@ -1,9 +1,10 @@
-const API_KEY = import.meta.env.VITE_GROQ_API_KEY;
+const getGroqApiKey = () => import.meta.env.VITE_GROQ_API_KEY;
 
 export const getGeminiResponse = async (prompt) => {
+    const API_KEY = getGroqApiKey();
     if (!API_KEY) {
         console.error("Groq AI: API Key is missing.");
-        throw new Error("AI not initialized. API Key is missing.");
+        throw Error("AI not initialized. API Key is missing.");
     }
 
     try {
@@ -142,8 +143,8 @@ export const extractLessonIntelligence = async (subject, grade, content) => {
  * @param {string} preferredType - Optional preferred type (Cycle, FlowChart, Tree, Block)
  */
 export const generateDiagramData = async (topic, className, preferredType = 'Auto') => {
-    const API_KEY = import.meta.env.VITE_GROQ_API_KEY;
-    if (!API_KEY) throw new Error("API Key missing");
+    const API_KEY = getGroqApiKey();
+    if (!API_KEY) throw Error("API Key missing");
 
     const classLevel = parseInt(className.replace(/\D/g, '')) || 5;
     const isLowerGrade = classLevel <= 5;

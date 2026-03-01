@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import {
     Upload, File, CheckCircle, AlertCircle, Loader2, Save,
     Sparkles, Brain, Settings, BookOpen, Layers, Target,
-    ClipboardCheck, Search, ChevronRight
+    ClipboardCheck, Search, ChevronRight, Download
 } from 'lucide-react';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { extractLessonIntelligence } from '../services/aiService';
